@@ -29,7 +29,9 @@ function walk (_path, depth) {
     if (stat.isDirectory()) {
       ans += '\n' + section[depth] + file + '}\n' + walk(f, depth + 1)
     } else if (path.extname(f) in extensions) {
-      ans += '\n' + section[depth] + file.split('.')[0] + '}\n'
+      // Get filename without extension for title
+      const filenameWithoutExt = path.basename(f, path.extname(f))
+      ans += '\n' + section[depth] + filenameWithoutExt + '}\n'
       if (path.extname(f) !== '.tex') {
         ans += `\\begin{lstlisting}[language=${extensions[path.extname(f)]}]\n` + fs.readFileSync(f) + '\\end{lstlisting}\n'
       } else {

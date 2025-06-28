@@ -1,0 +1,55 @@
+//dijkstra traversal
+const int N = 1005;
+vector<pair<int,int>>v[N];
+int dis[N];
+class cmp
+{
+public:
+    bool operator()(pair<int,int>a,pair<int,int> b)
+    {
+        return a.second > b.second;
+    }
+};
+void dj(int src)
+{
+    dis[src] = 0;
+    priority_queue<pair<int,int>,vector<pair<int,int>>,cmp>pq;
+    pq.push({src,0});
+    while(!pq.empty())
+    {
+        pair<int,int>par = pq.top();
+        pq.pop();
+        int parnode = par.first;
+        int cost = par.second;
+        // cout<< parnode << " "<< cost << endl;
+        if (cost > dis[parnode])continue;
+        for(auto child : v[parnode])
+        {
+            int clnode = child.first;
+            int clcost = child.second;
+            if( cost+clcost < dis[clnode])
+            {
+                dis[clnode] = cost+clcost;
+                pq.push({clnode,dis[clnode]});
+            }
+        }
+    }
+}
+void solve()
+{
+    // write here
+    int n,e;
+    cin>>n>>e;
+    while(e--)
+    {
+        int a,b,c;
+        cin>>a>>b>>c;
+        v[a].push_back({b,c});
+        v[b].push_back({a,c});
+    }
+    for(int i = 0;i<=n;i++)
+    {
+        dis[i] = INT_MAX;
+    }
+    dj(0);
+}
