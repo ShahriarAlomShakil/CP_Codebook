@@ -1,7 +1,4 @@
-// Combinatorics - nCr calculations with modular arithmetic
-// Problem: Calculate combinations and permutations efficiently
 // Time: O(n) preprocessing, O(1) query, Space: O(n)
-
 const int M = 1e6 + 5;
 const ll MOD = 1e9 + 7;
 ll fact[M], invFact[M];
@@ -9,7 +6,7 @@ ll fact[M], invFact[M];
 void precompute(){
     fact[0] = 1;
     for(int i = 1; i < M; i++){
-        fact[i] = modMul(fact[i-1], i);
+        fact[i] = modMul(fact[i-1], i); //modular multiplication
     }
     invFact[M-1] = modInv(fact[M-1]);
     for(int i = M-2; i >= 0; i--){

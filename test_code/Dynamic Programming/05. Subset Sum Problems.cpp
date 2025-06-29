@@ -10,7 +10,7 @@ bool subsetSum(vl &arr, int sum) {
     }
     return dp[sum];
 }
-// Partition equal subset sum
+// check if array can be partitioned into two subsets with equal sum
 bool canPartition(vl &arr) {
     int total = 0;
     for (auto x : arr) total += x;

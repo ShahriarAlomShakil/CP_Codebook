@@ -1,7 +1,7 @@
 // Problem: Find length of longest increasing subsequence
 // Time: O(n log n), Space: O(n)
 const int M = 1e5 + 10;
-vl dp;
+vl dp; 
 int lisLength(vl &arr) {
     dp.clear();
     for (auto x : arr) {

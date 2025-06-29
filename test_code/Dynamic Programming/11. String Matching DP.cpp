@@ -1,4 +1,6 @@
-// Problem: Check if string matches pattern with '.' and '*' wildcards
+// Problem: Regular expression matching - check if string matches pattern with '.' and '*' wildcards
+// '.' matches any single character, '*' matches zero or more of preceding element
+// Example: s="aa", p="a*" -> true (a* means zero or more 'a's). s="ab", p=".*" -> true (.* matches anything)
 // Time: O(n*m), Space: O(n*m)
 bool isMatch(string s, string p) {
     int n = s.size(), m = p.size();
@@ -21,7 +23,9 @@ bool isMatch(string s, string p) {
     }
     return dp[n][m];
 }
-// Wildcard pattern matching with '?' and '*'
+// Problem: Wildcard pattern matching - simpler wildcard system with '?' and '*'
+// '?' matches exactly one character, '*' matches any sequence of characters (including empty)
+// Example: s="adceb", p="a*b" -> true. s="acdcb", p="a?c*b" -> false (? needs exactly one char)
 bool isMatchWildcard(string s, string p) {
     int n = s.size(), m = p.size();
     vvl dp(n + 1, vl(m + 1, false));
@@ -40,7 +44,9 @@ bool isMatchWildcard(string s, string p) {
     }
     return dp[n][m];
 }
-// Check if string can be segmented using dictionary words
+// Problem: Word break - check if string can be segmented using dictionary words
+// Given a string and dictionary of words, determine if string can be split into valid dictionary words
+// Example: s="leetcode", dict=["leet","code"] -> true. s="catsandog", dict=["cats","dog","sand","and","cat"] -> false
 bool wordBreak(string s, vector<string> &wordDict) {
     int n = s.size();
     vl dp(n + 1, false);

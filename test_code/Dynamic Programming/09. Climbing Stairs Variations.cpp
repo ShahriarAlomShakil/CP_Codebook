@@ -1,4 +1,4 @@
-// Problem: Count ways to reach nth stair (1 or 2 steps at a time)
+// Problem: Count ways to reach nth stair - (1 or 2 steps at a time)
 // Time: O(n), Space: O(1)
 int climbStairs(int n) {
     if (n <= 2) return n;
@@ -10,7 +10,7 @@ int climbStairs(int n) {
     }
     return curr;
 }
-// Minimum cost climbing stairs
+// Problem: Minimum cost climbing stairs - given cost array
 int minCostClimbingStairs(vl &cost) {
     int n = cost.size();
     int prev2 = 0, prev1 = 0, curr;
@@ -21,7 +21,7 @@ int minCostClimbingStairs(vl &cost) {
     }
     return prev1;
 }
-// Count ways with variable steps
+// Problem: Count ways with variable steps 
 int climbStairsVariable(int n, vl &steps) {
     vl dp(n + 1, 0);
     dp[0] = 1;
@@ -34,7 +34,9 @@ int climbStairsVariable(int n, vl &steps) {
     }
     return dp[n];
 }
-// Maximum path sum in triangle
+// Problem: Minimum path sum in triangle - find minimum sum path from top to bottom
+// Given a triangle of numbers, find minimum sum path from top to any element in bottom row
+// Can only move to adjacent numbers in next row. Example: [[2],[3,4],[6,5,7]] -> min path = 2+3+5 = 10
 int minimumTotal(vvl &triangle) {
     int n = triangle.size();
     vl dp = triangle[n - 1];

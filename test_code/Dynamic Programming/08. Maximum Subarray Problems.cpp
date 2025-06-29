@@ -1,4 +1,4 @@
-// Problem: Maximum sum subarray (Kadane's Algorithm)
+// Problem: Find contiguous subarray with largest sum
 // Time: O(n), Space: O(1)
 int maxSubarraySum(vl &arr) {
     int maxSum = arr[0], currentSum = arr[0];
@@ -8,7 +8,7 @@ int maxSubarraySum(vl &arr) {
     }
     return maxSum;
 }
-// Maximum sum subarray with indices
+// Problem: Find both the maximum sum and start/end positions
 pair<int, pair<int, int>> maxSubarrayWithIndices(vl &arr) {
     int maxSum = arr[0], currentSum = arr[0];
     int start = 0, end = 0, tempStart = 0;
@@ -27,7 +27,7 @@ pair<int, pair<int, int>> maxSubarrayWithIndices(vl &arr) {
     }
     return {maxSum, {start, end}};
 }
-// Maximum sum circular subarray
+// Problem: Maximum sum circular subarray
 int maxCircularSubarray(vl &arr) {
     int normalMax = maxSubarraySum(arr);
     int totalSum = 0;
@@ -38,7 +38,7 @@ int maxCircularSubarray(vl &arr) {
     int circularMax = totalSum + maxSubarraySum(arr);
     return max(normalMax, circularMax);
 }
-// Maximum product subarray
+// Problem: Find contiguous subarray with largest product
 int maxProductSubarray(vl &arr) {
     int maxProd = arr[0], minProd = arr[0], result = arr[0];
     for (int i = 1; i < arr.size(); i++) {
