@@ -1,40 +1,59 @@
-const ll N = 10e5;
-ll parent[N];
-ll grpsz[N];
-ll n,e;
-ll cnt = 0;
-
-void ini_dsu(ll n)
+class DSU
 {
-   for(ll i = 1;i<=n;i++)
+private:
+   vector<int> parent;
+   vector<int> size;
+   int n;
+
+public:
+   DSU(int size_param)
    {
-      parent[i] = -1;
-      grpsz[i] = 1;
+      n = size_param;
+      parent.resize(n + 1);
+      size.resize(n + 1);
+      for (int i = 0; i <= n; i++)
+      {
+         parent[i] = -1;
+         size[i] = 1;
+      }
    }
 
-}
+   int find_leader(int node)
+   {
+      if (parent[node] == -1)
+         return node;
+      int leader = find_leader(parent[node]);
+      parent[node] = leader; // path compression
+      return leader;
+   }
 
-ll find_leader (ll node)
-{
-    if(parent[node]== -1) return node;
-     ll leader =  find_leader(parent[node]);
-     parent[node] = leader;
-     return leader;
-}
+   void union_sets(int a, int b)
+   {
+      int leader1 = find_leader(a);
+      int leader2 = find_leader(b);
 
-void dsusz (ll a,ll b)
-{
-  ll leader1 = find_leader(a);
-  ll leader2 = find_leader(b);
-  if(grpsz[leader1]>grpsz[leader2])
-  {
-     parent[leader2] = leader1;
-     grpsz[leader1]+=grpsz[leader2] ;
-  }
-  else
-  {
-     parent[leader1] = leader2;
-     grpsz[leader2]+=grpsz[leader1] ;
-  }
+      if (leader1 == leader2)
+         return; // already in same set
 
-}
+      if (size[leader1] > size[leader2])
+      {
+         parent[leader2] = leader1;
+         size[leader1] += size[leader2];
+      }
+      else
+      {
+         parent[leader1] = leader2;
+         size[leader2] += size[leader1];
+      }
+   }
+
+   bool same_set(int a, int b)
+   {
+      return find_leader(a) == find_leader(b);
+   }
+
+   int get_size(int node)
+   {
+      return size[find_leader(node)];
+   }
+};
